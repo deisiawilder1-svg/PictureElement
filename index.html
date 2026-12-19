@@ -15,6 +15,35 @@
         to serve different crops or formats depending on viewport or support
         (webp vs JPEG).
       </p>
+
+      <section class="hero">
+        <picture>
+          <!-- Modern WebP for capable browsers -->
+          <source
+            type="image/webp"
+            srcset="
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&fm=webp   800w,
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&fm=webp 1200w
+            "
+            sizes="(max-width:600px) 96vw, 1200px"
+          />
+          <!-- Different crop for narrow screens -->
+          <source
+            media="(max-width:600px)"
+            srcset="
+              https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&crop=faces&fit=crop
+            "
+          />
+          <!-- Fallback image -->
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=60&fm=jpg&fit=crop"
+            alt="Waves on a beach"
+            width="1200"
+            height="600"
+            loading="egaer"
+          />
+        </picture>
+      </section>
     </main>
   </body>
 </html>
